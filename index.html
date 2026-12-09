@@ -188,9 +188,10 @@
   .v3 .btn-note { margin-top: 14px; text-align: left; font-size: 12.5px; color: #C79AA5; }
 
   /* фото не прилегает к краю экрана: отступ справа, сверху и снизу, мягкие углы */
-  .v3 .right { position: relative; overflow: hidden; margin: 4vh 4vw 4vh 0;
-    -webkit-mask-image: linear-gradient(90deg, #000 66%, transparent 100%), linear-gradient(180deg, transparent 0%, rgba(0,0,0,.5) 10%, #000 26%, #000 72%, rgba(0,0,0,.5) 88%, transparent 100%);
-            mask-image: linear-gradient(90deg, #000 66%, transparent 100%), linear-gradient(180deg, transparent 0%, rgba(0,0,0,.5) 10%, #000 26%, #000 72%, rgba(0,0,0,.5) 88%, transparent 100%);
+  .v3 .right { position: relative; overflow: hidden; margin: 4vh 4vw 4vh 0; }
+  .v3 .right img, .v3 .right::after {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 24%, #000 70%, transparent 100%), linear-gradient(180deg, transparent 0%, rgba(0,0,0,.5) 10%, #000 26%, #000 72%, rgba(0,0,0,.5) 88%, transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0%, #000 24%, #000 70%, transparent 100%), linear-gradient(180deg, transparent 0%, rgba(0,0,0,.5) 10%, #000 26%, #000 72%, rgba(0,0,0,.5) 88%, transparent 100%);
     -webkit-mask-composite: source-in; mask-composite: intersect; }
   .v3 .split { background: radial-gradient(120% 90% at 20% 0%, #3A1A2E 0%, #22101C 60%); }
   .v3 .right img { object-position: 44% 35%; }
@@ -201,8 +202,9 @@
       linear-gradient(0deg, rgba(34,16,28,.5), rgba(34,16,28,0) 28%),
       radial-gradient(60% 50% at 0% 50%, rgba(233,140,160,.10), rgba(233,140,160,0) 70%); }
   /* аккуратная плашка вместо большой карточки */
-  .v3 .tag { position: absolute; z-index: 2; left: 6%; bottom: 15%; display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; background: rgba(251,239,241,.92); color: #7E1F3A; font-size: 12.5px; font-weight: 600; letter-spacing: .02em; box-shadow: 0 14px 30px -16px rgba(0,0,0,.7); }
-  .v3 .tag svg { width: 14px; height: 14px; }
+  /* мягкая плашка: полупрозрачное «матовое стекло», тонкая нежная обводка, без плотной подложки */
+  .v3 .tag { position: absolute; z-index: 2; right: 12%; top: 16%; display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; background: rgba(43,20,35,.38); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgba(242,184,194,.28); color: #FBE9EC; font-size: 12.5px; font-weight: 500; letter-spacing: .03em; box-shadow: none; }
+  .v3 .tag svg { width: 14px; height: 14px; stroke: #F2B8C2; }
 
   /* ---------- мобильная версия ---------- */
   @media (max-width: 900px) {
@@ -269,16 +271,26 @@
     .v3 .btn { padding: 18px 22px; font-size: 12.5px; letter-spacing: .08em; }
     /* фото растворяется со всех сторон, без резких полос сверху и снизу */
     .v3 .right::after { background: linear-gradient(180deg, rgba(34,16,28,.35) 0%, rgba(34,16,28,0) 30%, rgba(34,16,28,0) 70%, rgba(34,16,28,.35) 100%); }
-    .v3 .right { margin: 0 0 90px;
-      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 16%, #000 84%, transparent 100%), linear-gradient(180deg, transparent 0%, rgba(0,0,0,.5) 9%, #000 24%, #000 72%, rgba(0,0,0,.5) 88%, transparent 100%);
-              mask-image: linear-gradient(90deg, transparent 0%, #000 16%, #000 84%, transparent 100%), linear-gradient(180deg, transparent 0%, rgba(0,0,0,.5) 9%, #000 24%, #000 72%, rgba(0,0,0,.5) 88%, transparent 100%); }
-    /* «Можно прийти без мужа» — вверху фото сбоку, переключатель её не закрывает */
-    .v3 .tag { top: 26%; bottom: auto; left: 8vw; right: auto; margin: 0; width: max-content; }
+    /* растворяется само фото, а плашка поверх него остаётся чёткой */
+    .v3 .right { margin: 0 0 90px; }
+    .v3 .right img {
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 16%, #000 84%, transparent 100%), linear-gradient(180deg, transparent 0%, rgba(0,0,0,.5) 9%, #000 24%, #000 80%, rgba(0,0,0,.5) 92%, transparent 100%);
+              mask-image: linear-gradient(90deg, transparent 0%, #000 16%, #000 84%, transparent 100%), linear-gradient(180deg, transparent 0%, rgba(0,0,0,.5) 9%, #000 24%, #000 80%, rgba(0,0,0,.5) 92%, transparent 100%);
+      -webkit-mask-composite: source-in; mask-composite: intersect; }
+    .v3 .right::after { display: none; }
+    /* «Можно прийти без мужа» — в правом верхнем углу фото: не на лице и далеко от переключателя */
+    .v3 .tag { top: 7%; bottom: auto; right: 6vw; left: auto; margin: 0; width: max-content; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .rise, .fade { opacity: 1; transform: none; filter: none; }
   }
+
+  /* проверка вёрстки 09.12: ничего не обрезано краем экрана, без резких границ */
+  @media (min-width: 901px) { .v1 .grid { min-height: calc(100vh - 270px); } .v1 .visual { height: min(62vh, 600px); } }
+  .v3 .left { background: transparent; }
+  .v3 .split { background: radial-gradient(40% 90% at 10% 0%, #3A1A2E 0%, #22101C 100%); }
+  @media (max-width: 600px) { .v1 .flower.f3 { display: none; } }
 </style>
 </head>
 <body>
@@ -304,10 +316,10 @@
     <div class="copy">
       <p class="kicker rise d2">Психолог-сексолог для женщин и&nbsp;пар</p>
       <h1>
-        <span class="rise d3">Вы рядом,</span>
-        <span class="rise d4">но&nbsp;будто <em>чужие?</em></span>
+        <span class="rise d3">Хотите <span class="nobr">быть желанной,</span></span>
+        <span class="rise d4">но&nbsp;<em>стесняетесь?</em></span>
       </h1>
-      <p class="pains rise d5"><small>Если</small><span class="cycle"><span>живёте как соседи</span><span>муж охладел и&nbsp;отдалился</span><span>близость стала супружеским долгом</span><span>ссоры и&nbsp;обиды по&nbsp;пустякам</span><span>стыдно за&nbsp;своё тело</span></span></p>
+      <p class="pains rise d5"><small>Если</small><span class="cycle"><span>неловко показать себя</span><span>с&nbsp;мужем живёте как соседи</span><span>не&nbsp;совпадаете в&nbsp;желаниях</span><span>после развода всё заново</span><span>перестали нравиться себе</span></span></p>
       <a class="btn rise d7" href="#">Записаться на&nbsp;первую встречу <i>→</i></a>
     </div>
 
@@ -345,10 +357,10 @@
     <div class="copy">
       <p class="pre rise d2">Психолог-сексолог для женщин и&nbsp;пар</p>
       <h1>
-        <span class="rise d3">Близость стала</span>
-        <span class="rise d4"><em>обязанностью?</em></span>
+        <span class="rise d3">Хочется снова</span>
+        <span class="rise d4"><em>нравиться себе?</em></span>
       </h1>
-      <p class="sub rise d5">Помогу вернуть желание и&nbsp;снова почувствовать себя&nbsp;желанной&nbsp;— <span class="nobr">бережно и&nbsp;без&nbsp;осуждения</span></p>
+      <p class="sub rise d5">Помогу принять себя, своё тело и&nbsp;желания&nbsp;— бережно, без&nbsp;оценок и&nbsp;советов <span class="nobr">«просто расслабьтесь»</span></p>
       <a class="btn rise d6" href="#">Записаться на&nbsp;первую встречу <i>→</i></a>
       <p class="free rise d7">40&nbsp;минут · онлайн или&nbsp;очно</p>
     </div>
@@ -378,7 +390,7 @@
           <span class="rise d4">женщиной,</span>
           <span class="rise d5"><em>а&nbsp;не&nbsp;мамой для мужа</em></span>
         </h1>
-        <p class="sub rise d6">Помогу вернуть лёгкость и&nbsp;желание</p>
+        <p class="sub rise d6">Помогу снова почувствовать себя желанной&nbsp;— <span class="nobr">в&nbsp;браке и&nbsp;после развода</span></p>
         <a class="btn rise d7" href="#">Записаться на&nbsp;первую встречу</a>
       </div>
     </div>

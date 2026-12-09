@@ -190,8 +190,8 @@
   /* фото не прилегает к краю экрана: отступ справа, сверху и снизу, мягкие углы */
   .v3 .right { position: relative; overflow: hidden; margin: 4vh 4vw 4vh 0; }
   .v3 .right img, .v3 .right::after {
-    -webkit-mask-image: linear-gradient(90deg, #000 66%, transparent 100%), linear-gradient(180deg, transparent 0%, rgba(0,0,0,.5) 10%, #000 26%, #000 72%, rgba(0,0,0,.5) 88%, transparent 100%);
-            mask-image: linear-gradient(90deg, #000 66%, transparent 100%), linear-gradient(180deg, transparent 0%, rgba(0,0,0,.5) 10%, #000 26%, #000 72%, rgba(0,0,0,.5) 88%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 24%, #000 70%, transparent 100%), linear-gradient(180deg, transparent 0%, rgba(0,0,0,.5) 10%, #000 26%, #000 72%, rgba(0,0,0,.5) 88%, transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0%, #000 24%, #000 70%, transparent 100%), linear-gradient(180deg, transparent 0%, rgba(0,0,0,.5) 10%, #000 26%, #000 72%, rgba(0,0,0,.5) 88%, transparent 100%);
     -webkit-mask-composite: source-in; mask-composite: intersect; }
   .v3 .split { background: radial-gradient(120% 90% at 20% 0%, #3A1A2E 0%, #22101C 60%); }
   .v3 .right img { object-position: 44% 35%; }
@@ -289,6 +289,12 @@
   /* отдельная страница: переключателя нет, лишний отступ снизу убран */
   @media (max-width: 900px) { .v2 .stage { padding-bottom: 48px; } }
   @media (max-width: 600px) { .v1 .perks { padding-bottom: 28px; } .v3 .right { margin-bottom: 24px; } }
+
+  /* проверка вёрстки 09.12: ничего не обрезано краем экрана, без резких границ */
+  @media (min-width: 901px) { .v1 .grid { min-height: calc(100vh - 270px); } .v1 .visual { height: min(62vh, 600px); } }
+  .v3 .left { background: transparent; }
+  .v3 .split { background: radial-gradient(40% 90% at 10% 0%, #3A1A2E 0%, #22101C 100%); }
+  @media (max-width: 600px) { .v1 .flower.f3 { display: none; } }
 </style>
 </head>
 <body>
@@ -309,10 +315,10 @@
     <div class="copy">
       <p class="pre rise d2">Психолог-сексолог для женщин и&nbsp;пар</p>
       <h1>
-        <span class="rise d3">Близость стала</span>
-        <span class="rise d4"><em>обязанностью?</em></span>
+        <span class="rise d3">Хочется снова</span>
+        <span class="rise d4"><em>нравиться себе?</em></span>
       </h1>
-      <p class="sub rise d5">Помогу вернуть желание и&nbsp;снова почувствовать себя&nbsp;желанной&nbsp;— <span class="nobr">бережно и&nbsp;без&nbsp;осуждения</span></p>
+      <p class="sub rise d5">Помогу принять себя, своё тело и&nbsp;желания&nbsp;— бережно, без&nbsp;оценок и&nbsp;советов <span class="nobr">«просто расслабьтесь»</span></p>
       <a class="btn rise d6" href="#">Записаться на&nbsp;первую встречу <i>→</i></a>
       <p class="free rise d7">40&nbsp;минут · онлайн или&nbsp;очно</p>
     </div>

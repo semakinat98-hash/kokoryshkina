@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Юлия Кокорышкина — три варианта первого экрана</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -219,8 +219,9 @@
   /* ---------- телефон ---------- */
   @media (max-width: 600px) {
     /* переключатель вариантов помещается в ширину экрана */
-    .switch { left: 10px; right: 10px; bottom: 10px; justify-content: space-between; }
-    .switch button { padding: 10px 8px; font-size: 12px; flex: 1; }
+    /* поднят над нижними панелями телефона и встроенного браузера ВК, кнопки крупнее под палец */
+    .switch { left: 10px; right: 10px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); justify-content: space-between; }
+    .switch button { padding: 13px 6px; font-size: 12px; flex: 1; white-space: nowrap; touch-action: manipulation; }
 
     /* вариант 1: круг с фото по центру и в пределах экрана */
     .v1 .top { padding: 18px 5vw; }
@@ -229,7 +230,8 @@
     .v1 .logo span { font-size: 9.5px; letter-spacing: .1em; }
     .v1 .pill { padding: 10px 16px; font-size: 13px; }
     .v1 .grid { padding: 0 6vw; min-height: 0; }
-    .v1 .kicker { font-size: 11px; letter-spacing: .18em; }
+    .v1 .kicker { font-size: 10.5px; letter-spacing: .1em; white-space: nowrap; }
+    .v1 .kicker::before { width: 22px; }
     .v1 .pains { margin-top: 18px; }
     /* круг меньше и ниже кнопки: не наезжает на неё, первый экран помещается целиком */
     .v1 .btn { margin-top: 22px; }
@@ -401,8 +403,16 @@
         if (on) { void h.offsetWidth; h.classList.add('play'); }
       });
       window.scrollTo(0, 0);
+      // адрес запоминает вариант: ссылка …/#3 сразу открывает «Ночную розу»
+      if (history.replaceState) history.replaceState(null, '', '#' + b.dataset.v);
     });
   });
+  // если в ссылке указан вариант (#2, #3 или ?v=3) — открыть его сразу
+  (function () {
+    var m = (location.hash + location.search).match(/[#=]([123])\b/);
+    var b = m && document.querySelector('.switch button[data-v="' + m[1] + '"]');
+    if (b && m[1] !== '1') b.click();
+  })();
   document.addEventListener('keydown', function (e) {
     var b = document.querySelector('.switch button[data-v="' + e.key + '"]');
     if (b) b.click();
